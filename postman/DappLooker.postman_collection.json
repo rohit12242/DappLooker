@@ -1,0 +1,84 @@
+{
+	"info": {
+		"_postman_id": "152a620b-295e-44e3-8656-553ae7e97388",
+		"name": "DappLooker",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Token Insights API",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/token/:id/insight",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "token", ":id", "insight"],
+					"variable": [
+						{
+							"key": "id",
+							"value": "bitcoin",
+							"description": "CoinGecko token ID (e.g. bitcoin, ethereum, solana)"
+						}
+					]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"description": "Fetches real-time market data from CoinGecko and returns an AI-generated insight and sentiment for the given token."
+			},
+			"response": []
+		},
+		{
+			"name": "HyperLiquid Wallet Daily PnL API",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hyperliquid/:wallet/pnl?start=2025-01-01&end=2025-01-07",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "hyperliquid", ":wallet", "pnl"],
+					"variable": [
+						{
+							"key": "wallet",
+							"value": "0xaf2825f73a90cf08baf2577818826b79e3faca9b",
+							"description": "wallet address"
+						}
+					],
+					"query": [
+						{
+							"key": "start",
+							"value": "2026-02-28",
+							"description": "Start date (YYYY-MM-DD)"
+						},
+						{
+							"key": "end",
+							"value": "2026-03-07",
+							"description": "End date (YYYY-MM-DD)"
+						}
+					]
+				},
+				"description": "Returns daily realized PnL, unrealized PnL, fees, funding, net PnL, and equity for the given wallet address over the specified date range."
+			},
+			"response": []
+		}
+	]
+}
